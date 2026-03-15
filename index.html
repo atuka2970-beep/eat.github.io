@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ქართული სამზარეულო — Georgian Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@300;400;600;700;900&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:#fdf7ef;--warm:#fffcf7;--terra:#b84a26;--terra-l:#d45f35;
+      --gold:#c4882e;--gold-l:#dba94e;--brown-dark:#281508;--brown-mid:#5a2d0c;
+      --brown-light:#8b5a2b;--muted:#7a5535;--border:#e8d5b5;
+      --shadow:rgba(40,21,8,.13);--card-bg:#fffdf8;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Noto Serif Georgian',serif;background:var(--cream);color:var(--brown-dark);overflow-x:hidden}
+
+    /* HEADER */
+    header{background:var(--warm);border-bottom:1.5px solid var(--border);position:sticky;top:0;z-index:200;box-shadow:0 2px 18px var(--shadow)}
+    .hdr{max-width:1240px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px}
+    .logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--brown-dark)}
+    .logo-img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2.5px solid var(--gold)}
+    .logo-name{font-size:1rem;font-weight:700;line-height:1.2}
+    .logo-sub{font-size:.58rem;font-weight:300;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;display:block}
+    nav{display:flex;gap:1.4rem;align-items:center}
+    nav a{text-decoration:none;color:var(--muted);font-size:.85rem;transition:color .2s}
+    nav a:hover{color:var(--terra)}
+    .nav-add{background:var(--terra);color:#fff!important;padding:.42rem 1.1rem;border-radius:50px;font-weight:700!important;transition:background .2s,transform .15s!important}
+    .nav-add:hover{background:var(--terra-l)!important;transform:translateY(-1px)}
+
+    /* HERO */
+    .hero{position:relative;height:520px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+    .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1600&q=80') center/cover no-repeat}
+    .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,10,3,.74) 0%,rgba(24,10,3,.5) 55%,rgba(24,10,3,.8) 100%)}
+    .hero-content{position:relative;z-index:1;padding:0 1.5rem}
+    .hero-tag{display:inline-block;background:rgba(196,136,46,.22);border:1px solid rgba(196,136,46,.5);color:#dba94e;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;padding:.3rem 1rem;border-radius:50px;margin-bottom:1.2rem}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.3rem,6vw,4rem);color:#fff;line-height:1.12;margin-bottom:.9rem;text-shadow:0 2px 28px rgba(0,0,0,.45)}
+    .hero p{color:rgba(255,255,255,.7);font-size:1rem;max-width:480px;margin:0 auto 2.2rem;line-height:1.82;font-weight:300}
+    .hero-btns{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
+    .btn-gold{background:var(--gold);color:var(--brown-dark);border:none;padding:.78rem 2rem;border-radius:50px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+    .btn-gold:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 6px 22px rgba(196,136,46,.4)}
+    .btn-ghost{background:transparent;color:rgba(255,255,255,.88);border:1.5px solid rgba(255,255,255,.36);padding:.76rem 2rem;border-radius:50px;font-family:inherit;font-size:.9rem;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+    .btn-ghost:hover{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.08)}
+    .hero-strip{position:absolute;bottom:0;left:0;right:0;background:rgba(24,10,3,.65);backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.09);display:flex;justify-content:center;gap:4rem;padding:.9rem 2rem}
+    .strip-stat span{font-size:1.35rem;font-weight:700;color:var(--gold-l);display:block;line-height:1}
+    .strip-stat small{font-size:.67rem;color:rgba(255,255,255,.48);letter-spacing:.1em;text-transform:uppercase}
+
+    /* MAIN */
+    .section{max-width:1240px;margin:0 auto;padding:4rem 2rem}
+    .sec-head{text-align:center;margin-bottom:2.5rem}
+    .eyebrow{font-size:.67rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:.45rem}
+    .sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.55rem,3vw,2.25rem);color:var(--brown-dark);line-height:1.2}
+    .divider{width:48px;height:3px;background:linear-gradient(90deg,var(--terra),var(--gold));margin:.8rem auto 0;border-radius:2px}
+
+    /* FILTERS */
+    .filters{display:flex;gap:.55rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem}
+    .ftag{background:var(--warm);border:1.5px solid var(--border);color:var(--muted);padding:.38rem 1rem;border-radius:50px;font-family:inherit;font-size:.8rem;cursor:pointer;transition:all .2s}
+    .ftag:hover,.ftag.on{background:var(--terra);border-color:var(--terra);color:#fff}
+
+    /* GRID */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.8rem}
+    .card{background:var(--card-bg);border:1px solid var(--border);border-radius:18px;overflow:hidden;cursor:pointer;transition:all .26s}
+    .card:hover{transform:translateY(-5px);box-shadow:0 18px 44px var(--shadow);border-color:var(--gold-l)}
+    .card-img{position:relative;height:200px;overflow:hidden;background:#f0e4d0}
+    .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .45s;display:block}
+    .card:hover .card-img img{transform:scale(1.07)}
+    .card-label{position:absolute;top:.7rem;right:.7rem;background:var(--terra);color:#fff;font-size:.63rem;font-weight:700;letter-spacing:.07em;padding:.22rem .62rem;border-radius:50px;text-transform:uppercase}
+    .card-label.ul{background:var(--gold);color:var(--brown-dark)}
+    .card-body{padding:1.3rem}
+    .card-title{font-size:1.07rem;font-weight:700;color:var(--brown-dark);margin-bottom:.35rem}
+    .metas{display:flex;gap:.85rem;margin-bottom:.6rem}
+    .cm{font-size:.74rem;color:var(--muted);display:flex;align-items:center;gap:.28rem}
+    .card-desc{font-size:.82rem;color:var(--muted);line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .card-foot{padding:.8rem 1.3rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+    .card-by{font-size:.72rem;color:var(--muted)}
+    .card-by strong{color:var(--brown-mid)}
+    .read-more{font-size:.78rem;color:var(--terra);font-weight:700}
+
+    /* ADD BAND */
+    .add-band{background:linear-gradient(135deg,var(--brown-dark) 0%,var(--brown-mid) 100%);padding:4.5rem 2rem;text-align:center}
+    .add-inner{max-width:580px;margin:0 auto}
+    .add-inner h2{font-family:'Playfair Display',serif;color:#fff;font-size:clamp(1.5rem,3vw,2rem);margin-bottom:.7rem}
+    .add-inner p{color:rgba(255,255,255,.62);font-size:.9rem;line-height:1.8;margin-bottom:1.8rem}
+
+    /* VIEW MODAL */
+    .overlay{position:fixed;inset:0;background:rgba(24,10,3,.62);backdrop-filter:blur(5px);z-index:500;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .25s}
+    .overlay.open{opacity:1;pointer-events:all}
+    .modal{background:var(--warm);border-radius:22px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;position:relative;transform:translateY(22px) scale(.97);transition:transform .25s;scrollbar-width:thin}
+    .overlay.open .modal{transform:none}
+    .m-close{position:absolute;top:1rem;right:1rem;background:rgba(0,0,0,.35);border:none;width:32px;height:32px;border-radius:50%;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;transition:background .2s;z-index:10}
+    .m-close:hover{background:var(--terra)}
+    .m-img{height:250px;width:100%;overflow:hidden;border-radius:22px 22px 0 0;background:#f0e4d0}
+    .m-img img{width:100%;height:100%;object-fit:cover;display:block}
+    .m-body{padding:1.8rem 2rem 2rem}
+    .m-title{font-family:'Playfair Display',serif;font-size:1.85rem;color:var(--brown-dark);margin-bottom:.4rem}
+    .m-metas{display:flex;gap:1.1rem;margin-bottom:1.1rem;flex-wrap:wrap}
+    .m-metas .cm{font-size:.84rem}
+    .m-desc{font-size:.93rem;color:var(--muted);line-height:1.8;margin-bottom:1.7rem;border-left:3px solid var(--gold-l);padding-left:.9rem;font-style:italic}
+    .m-sec{margin-bottom:1.5rem}
+    .m-sec-title{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:.75rem;border-bottom:1px solid var(--border);padding-bottom:.4rem}
+    .ingr-grid{display:grid;grid-template-columns:1fr 1fr;gap:.42rem}
+    .ingr-item{display:flex;align-items:center;gap:.45rem;font-size:.84rem;color:var(--brown-mid);padding:.32rem .5rem;background:var(--cream);border-radius:8px;border:1px solid var(--border)}
+    .ingr-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+    .steps{list-style:none;display:flex;flex-direction:column;gap:.85rem}
+    .step{display:flex;gap:.85rem;align-items:flex-start}
+    .step-num{background:var(--terra);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;margin-top:.1rem}
+    .step-text{font-size:.87rem;color:var(--brown-mid);line-height:1.72}
+
+    /* FORM MODAL */
+    .form-overlay{position:fixed;inset:0;background:rgba(24,10,3,.62);backdrop-filter:blur(5px);z-index:500;display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .25s}
+    .form-overlay.open{opacity:1;pointer-events:all}
+    .form-modal{background:var(--warm);border-radius:22px;max-width:640px;width:100%;max-height:92vh;overflow-y:auto;position:relative;transform:translateY(22px) scale(.97);transition:transform .25s;scrollbar-width:thin}
+    .form-overlay.open .form-modal{transform:none}
+    .form-head{padding:1.7rem 2rem 1rem;border-bottom:1px solid var(--border)}
+    .form-head h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--brown-dark)}
+    .form-head p{font-size:.81rem;color:var(--muted);margin-top:.3rem}
+    .form-body{padding:1.5rem 2rem 2rem}
+    .form-row{margin-bottom:1.15rem}
+    .form-row label{display:block;font-size:.74rem;font-weight:700;color:var(--brown-mid);letter-spacing:.09em;text-transform:uppercase;margin-bottom:.42rem}
+    .form-row input,.form-row textarea,.form-row select{width:100%;padding:.62rem .82rem;border:1.5px solid var(--border);border-radius:10px;font-family:inherit;font-size:.87rem;color:var(--brown-dark);background:var(--cream);transition:border-color .2s;outline:none}
+    .form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:var(--gold)}
+    .form-row textarea{resize:vertical;min-height:88px}
+    .f2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .hint{font-size:.71rem;color:var(--muted);margin-top:.28rem}
+    .form-actions{display:flex;gap:.8rem;justify-content:flex-end;padding-top:.5rem;border-top:1px solid var(--border);margin-top:1.4rem}
+    .btn-cancel{background:transparent;border:1.5px solid var(--border);color:var(--muted);padding:.62rem 1.35rem;border-radius:50px;font-family:inherit;font-size:.87rem;cursor:pointer;transition:all .2s}
+    .btn-cancel:hover{border-color:var(--terra);color:var(--terra)}
+    .btn-submit{background:var(--terra);color:#fff;border:none;padding:.62rem 1.7rem;border-radius:50px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s}
+    .btn-submit:hover{background:var(--terra-l);transform:translateY(-1px)}
+
+    /* TOAST */
+    .toast{position:fixed;bottom:2rem;right:2rem;background:var(--brown-dark);color:#fff;padding:.72rem 1.4rem;border-radius:12px;font-size:.87rem;box-shadow:0 8px 28px rgba(0,0,0,.25);transform:translateY(80px);opacity:0;transition:all .35s;z-index:999;display:flex;align-items:center;gap:.6rem;max-width:320px}
+    .toast.show{transform:translateY(0);opacity:1}
+
+    /* FOOTER */
+    footer{background:var(--brown-dark);color:rgba(255,255,255,.48);text-align:center;padding:2rem;font-size:.77rem}
+    footer strong{color:rgba(255,255,255,.78)}
+    footer a{color:var(--gold-l);text-decoration:none}
+    footer a:hover{text-decoration:underline}
+
+    @media(max-width:680px){
+      .hdr{padding:0 1rem}
+      nav a:not(.nav-add){display:none}
+      .hero{height:430px}
+      .hero-strip{gap:2rem;padding:.8rem 1rem}
+      .ingr-grid{grid-template-columns:1fr}
+      .f2{grid-template-columns:1fr}
+      .m-body{padding:1.3rem}
+      .form-body{padding:1.2rem 1.3rem 1.5rem}
+      .form-head{padding:1.3rem 1.3rem .85rem}
+    }
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    .card{animation:fadeUp .4s both}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hdr">
+    <a class="logo" href="#">
+      <img class="logo-img" src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=80&q=80" alt="logo"/>
+      <div>
+        <span class="logo-name">ქართული სამზარეულო</span>
+        <span class="logo-sub">Georgian Kitchen</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#recipes">კერძები</a>
+      <a href="#about">ჩვენ შესახებ</a>
+      <a href="#" class="nav-add" onclick="openForm();return false">+ დამატება</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🇬🇪 ავთენტური გემო</div>
+    <h1>ქართული სამზარეულოს<br/>ხელოვნება</h1>
+    <p>ათასწლოვანი ტრადიციები, გამორჩეული გემოები და ოჯახური რეცეპტები — ყველა ერთ სივრცეში.</p>
+    <div class="hero-btns">
+      <a href="#recipes" class="btn-gold">კერძების ნახვა</a>
+      <a href="#" class="btn-ghost" onclick="openForm();return false">🍽 რეცეპტის გაზიარება</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="strip-stat"><span id="recipeCount">8</span><small>კერძი</small></div>
+    <div class="strip-stat"><span>5</span><small>კატეგორია</small></div>
+    <div class="strip-stat"><span>∞</span><small>გემო</small></div>
+  </div>
+</section>
+
+<section class="section" id="recipes">
+  <div class="sec-head">
+    <div class="eyebrow">ავთენტური რეცეპტები</div>
+    <h2 class="sec-title">ტრადიციული ქართული კერძები</h2>
+    <div class="divider"></div>
+  </div>
+  <div class="filters">
+    <button class="ftag on" data-cat="all">ყველა</button>
+    <button class="ftag" data-cat="მთავარი">🍖 მთავარი კერძი</button>
+    <button class="ftag" data-cat="პური">🫓 პური</button>
+    <button class="ftag" data-cat="სუპი">🍲 სუპი</button>
+    <button class="ftag" data-cat="სალათი">🥗 სალათი</button>
+    <button class="ftag" data-cat="დესერტი">🍮 დესერტი</button>
+  </div>
+  <div class="grid" id="recipeGrid"></div>
+</section>
+
+<section class="add-band" id="about">
+  <div class="add-inner">
+    <h2>გაგვიზიარე შენი რეცეპტი</h2>
+    <p>გაქვს ოჯახური საიდუმლო კერძი ან სახლში გამოცდილი რეცეპტი? გააზიარე ჩვენს კოლექციასთან ერთად და გახდი ქართული სამზარეულოს ნაწილი.</p>
+    <button class="btn-gold" onclick="openForm()">+ ახალი კერძის დამატება</button>
+  </div>
+</section>
+
+<footer>
+  <p>გაკეთებულია სიყვარულით 🇬🇪 &nbsp;|&nbsp; <strong>ქართული სამზარეულო</strong></p>
+  <p style="margin-top:.5rem;font-size:.7rem;">ღია კოდი — GitHub-ზე ატვირთვა: <code>index.html</code> ერთი ფაილი</p>
+</footer>
+
+<!-- VIEW MODAL -->
+<div class="overlay" id="viewOverlay" onclick="closeViewOuter(event)">
+  <div class="modal" id="viewModal">
+    <button class="m-close" onclick="closeView()">✕</button>
+    <div class="m-img"><img id="mImg" src="" alt=""/></div>
+    <div class="m-body">
+      <h2 class="m-title" id="mTitle"></h2>
+      <div class="m-metas" id="mMetas"></div>
+      <p class="m-desc" id="mDesc"></p>
+      <div class="m-sec">
+        <div class="m-sec-title">🧅 ინგრედიენტები</div>
+        <div class="ingr-grid" id="mIngr"></div>
+      </div>
+      <div class="m-sec">
+        <div class="m-sec-title">👨‍🍳 მომზადების წესი</div>
+        <ol class="steps" id="mSteps"></ol>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM MODAL -->
+<div class="form-overlay" id="formOverlay" onclick="closeFormOuter(event)">
+  <div class="form-modal">
+    <button class="m-close" onclick="closeForm()" style="top:.9rem;right:.9rem;background:var(--border);color:var(--muted)">✕</button>
+    <div class="form-head">
+      <h2>ახალი კერძის დამატება</h2>
+      <p>შეავსე ფორმა და გააზიარე შენი რეცეპტი საზოგადოებასთან</p>
+    </div>
+    <div class="form-body">
+      <div class="f2">
+        <div class="form-row">
+          <label>კერძის სახელი *</label>
+          <input type="text" id="fName" placeholder="მაგ: ხინკალი"/>
+        </div>
+        <div class="form-row">
+          <label>კატეგორია *</label>
+          <select id="fCat">
+            <option value="">აირჩიე...</option>
+            <option value="მთავარი">🍖 მთავარი კერძი</option>
+            <option value="პური">🫓 პური</option>
+            <option value="სუპი">🍲 სუპი</option>
+            <option value="სალათი">🥗 სალათი</option>
+            <option value="დესერტი">🍮 დესერტი</option>
+          </select>
+        </div>
+      </div>
+      <div class="f2">
+        <div class="form-row">
+          <label>მომზადების დრო</label>
+          <input type="text" id="fTime" placeholder="მაგ: 45 წუთი"/>
+        </div>
+        <div class="form-row">
+          <label>სირთულე</label>
+          <select id="fDiff">
+            <option value="მარტივი">მარტივი</option>
+            <option value="საშუალო" selected>საშუალო</option>
+            <option value="რთული">რთული</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>ავტორის სახელი *</label>
+        <input type="text" id="fAuthor" placeholder="შენი სახელი"/>
+      </div>
+      <div class="form-row">
+        <label>მოკლე აღწერა *</label>
+        <textarea id="fDesc" placeholder="მოკლედ აღწერე კერძი..."></textarea>
+      </div>
+      <div class="form-row">
+        <label>ინგრედიენტები *</label>
+        <textarea id="fIngr" rows="4" placeholder="თითო ინგრედიენტი ახალ ხაზზე&#10;500გ ხბოს ხორცი&#10;2 ხახვი&#10;3 კვერცხი"></textarea>
+        <div class="hint">* თითო ინგრედიენტი ახალ ხაზზე</div>
+      </div>
+      <div class="form-row">
+        <label>მომზადების ნაბიჯები *</label>
+        <textarea id="fSteps" rows="5" placeholder="თითო ნაბიჯი ახალ ხაზზე&#10;ხორცი დაქუცმაცე&#10;ხახვი შეწვი&#10;ყველაფერი შეურიე"></textarea>
+        <div class="hint">* თითო ნაბიჯი ახალ ხაზზე</div>
+      </div>
+      <div class="form-row">
+        <label>ფოტოს URL (სურვილისამებრ)</label>
+        <input type="url" id="fImg" placeholder="https://images.unsplash.com/..."/>
+        <div class="hint">Unsplash, Imgur ან სხვა პირდაპირი ბმული</div>
+      </div>
+      <div class="form-actions">
+        <button class="btn-cancel" onclick="closeForm()">გაუქმება</button>
+        <button class="btn-submit" onclick="submitRecipe()">კერძის დამატება →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<script>
+const RECIPES = [
+  {
+    id:1, name:"ხინკალი", cat:"მთავარი", time:"90 წუთი", diff:"საშუალო", author:"ტრადიციული", isUser:false,
+    img:"https://images.unsplash.com/photo-1604866830893-c13cafa515d5?w=700&q=80",
+    desc:"ქართული ცომის ჩანთები ხორცის შიგთავსით — ყველა ქართველის სულის საკვები. ერთ-ერთი ყველაზე პოპულარული ქართული კერძი.",
+    ingr:["500გ ხბოს ხორცი","200გ ღორის ხორცი","2 ხახვი","1 კბილი ნიორი","½ ჩ.კ. ზირა","½ ჩ.კ. შავი წიწაკა","მარილი","500გ ფქვილი","150მლ ცივი წყალი"],
+    steps:["ხორცი წვრილად დაქუცმაცეთ ან გაიარეთ საკეპ მანქანაში. ხახვი წვრილად დაჭერით.","ხორცს შეურიეთ ხახვი, ნიორი, ზირა, წიწაკა, მარილი. 150მლ ცივი წყალი ჩაუმატეთ.","ფქვილი, ½ ჩ.კ. მარილი, 200მლ წყალი — მოზილეთ მჭიდრო ცომად. 30 წუთი მოასვენეთ.","ცომი გააბრტყელეთ 3მმ, ამოჭერით 10სმ მრგვალები.","შუაში ჩადეთ 1 სუფ. კოვზი შიგთავსი. ჩამოაკეცეთ ნაოჭებად — მინიმუმ 18-20 ნაოჭი.","მდუღარე, მარილიან წყალში 10-12 წუთი მოხარშეთ სანამ ამოტივტივდება.","ამოიღეთ, მიართვით ცხელი შავი წიწაკით."]
+  },
+  {
+    id:2, name:"ხაჭაპური (ადჯარული)", cat:"პური", time:"70 წუთი", diff:"საშუალო", author:"ტრადიციული", isUser:false,
+    img:"https://images.unsplash.com/photo-1620921593094-89dc9c15a7b5?w=700&q=80",
+    desc:"ადჯარული ხაჭაპური — ნავის ფორმის ცომი გახეხილი ყველით, კვერცხითა და კარაქით. ბათუმის სიამაყე.",
+    ingr:["3 ჭ. ფქვილი","7გ საფუარი","1 ჭ. თბილი რძე","1 ჭ. თბილი წყალი","1 ჩ.კ. შაქარი","1 ჩ.კ. მარილი","3 სუფ.კ. ზეთი","400გ სულგუნი ან იმერული ყველი","2 კვერცხი","50გ კარაქი"],
+    steps:["საფუარი, შაქარი, თბილი წყალი — 10 წუთი ადგეს სანამ ფუთქვდება.","ფქვილს, მარილს, ზეთს, საფუარის ნარევს შეურიეთ — 8-10 წუთი მოზილეთ. 1 საათი ადგეს.","ყველი გახეხეთ, 1 კვერცხი შეუმატეთ — კარგად შეურიეთ.","ცომი 2 ნაწილად გაყავით. ელიფსის ფორმა მისეცით, კიდეები ნავის მსგავსად ამოახვიეთ.","ყველის ნარევი ჩაასხეთ. 220°C ღუმელი, 15-18 წუთი.","ამოიღეთ, შუა ყველაში ჩაჩეხეთ 1 კვერცხი, კარაქი ჩადეთ. 3-4 წუთი — გული ნახევრად ნედლი."]
+  },
+  {
+    id:3, name:"ჩახოხბილი", cat:"მთავარი", time:"75 წუთი", diff:"მარტივი", author:"ტრადიციული", isUser:false,
+    img:"https://images.unsplash.com/photo-1574484284002-952d92456975?w=700&q=80",
+    desc:"ქათამი ახალ პომიდვრებსა და ქართულ სანელებლებში — სახლის სუნი და დედის გემო.",
+    ingr:["1 ქათამი ~1.5კგ","4 მსხვილი პომიდვრი","2 ხახვი","4 კბილი ნიორი","½ ჭ. ახალი ქინძი","½ ჭ. ახალი ბასილიკო","1 ჩ.კ. ჰოპ-სუნელი","წიწაკა, მარილი","2 სუფ.კ. ზეთი"],
+    steps:["ქათამი გაჭერით ნაჭრებად, ხმელ ღრმა ქვაბში ეცით.","ოქრისფრამდე შეწვეთ ყველა მხარე — ზეთი არ ჭირდება. ამოიღეთ.","იმავე ქვაბში ხახვი შეწვეთ გამჭვირვალემდე, ნიორი 1 წუთი.","პომიდვრები დაჭერით და ჩაუმატეთ, 8 წუთი ადუღდეს.","ქათამი ჩაუბრუნეთ, სანელებლები, მარილი შეუმატეთ. 40 წუთი ნელ ცეცხლზე.","ახალი ქინძი, ბასილიკო ჩაყარეთ. ლავაშით მიართვით."]
+  },
+  {
+    id:4, name:"ლობიანი", cat:"პური", time:"90 წუთი", diff:"მარტივი", author:"ტრადიციული", isUser:false,
+    img:"https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=700&q=80",
+    desc:"ლობიოს შიგთავსიანი ცომის პური — ქართული ზამთრის სიყვარული, ყველაზე ხარჯგამარჯვებული კერძი.",
+    ingr:["400გ წითელი ლობიო","2 ხახვი","3 კბილი ნიორი","1 ჩ.კ. ჩამანი","½ ჭ. ახალი ქინძი","3 სუფ.კ. კარაქი","3 ჭ. ფქვილი","7გ საფუარი","1 ჭ. თბილი რძე","მარილი, წიწაკა"],
+    steps:["ლობიო გაჩქვიტეთ ღამით, ახალ წყალში მოხარშეთ 1.5 საათი სრულ სირბილამდე.","ხახვი კარაქზე ოქრისფრამდე შეწვეთ, ნიორი 1 წუთი.","ლობიო გახეხეთ, ხახვს შეუმატეთ. ჩამანი, ქინძი, მარილი, წიწაკა.","საფუარის ცომი მოამზადეთ — 1 საათი ადგეს.","ცომი 2 ნაწილად გაყავით, გააბრტყელეთ. ლობიო ჩაფენეთ, გადახურეთ, კიდეები მიკეცეთ.","200°C — 25-30 წუთი ოქრისფრამდე. კარაქი მოუსვეთ."]
+  },
+  {
+    id:5, name:"ხარჩო", cat:"სუპი", time:"2 საათი", diff:"საშუალო", author:"ტრადიციული", isUser:false,
+    img:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=700&q=80",
+    desc:"სქელი, მდიდარი ხბოს სუპი ბრინჯით, ნიგვზითა და ქართული სანელებლებით — ზამთრის სიხარული.",
+    ingr:["800გ ხბოს ხორცი","½ ჭ. მრგვალი ბრინჯი","2 ხახვი","4 კბილი ნიორი","2 სუფ.კ. ტყემლის სოუსი","100გ ნიგოზი","1 ჩ.კ. ჰოპ-სუნელი","ახალი ქინძი, ბასილიკო","მარილი, წიწაკა, ყვავილი"],
+    steps:["ხბო დაჭერით, 3 ლ ცივ წყალში ჩადეთ, ადუღდეს. ქაფი ჩაარეცხეთ.","2 საათი ნელ ცეცხლზე ადუღეთ. ხბო ამოიღეთ, ნაჭრებად. ბულიონი გაწურეთ.","ბულიონი ადუღდეს, ხახვი, ბრინჯი ჩაუმატეთ — 20 წუთი.","ნიგოზი, ნიორი, ტყემალი, სანელებლები, ხბო ჩაუმატეთ — კიდევ 15 წუთი.","ახალი ქინძი, ბასილიკო. 5 წუთი ადგეს, მიართვით."]
+  },
+  {
+    id:6, name:"ბადრიჯნის მწნილი ნიგვზით", cat:"სალათი", time:"40 წუთი", diff:"მარტივი", author:"ტრადიციული", isUser:false,
+    img:"https://images.unsplash.com/photo-1529059997568-3d847b1154f0?w=700&q=80",
+    desc:"ნიგვზის ნარევით გაჭყლეტილი ბადრიჯანი — ქართული სუფრის შეუცვლელი ნაწილი, მარხვისთვის იდეალური.",
+    ingr:["4 საშუალო ბადრიჯანი","200გ ნიგოზი","3 კბილი ნიორი","1 ხახვი","2 ჩ.კ. ხმელი ქინძი","1 ჩ.კ. ჩამანი","ხმელი ბასილიკო","მარილი, ვაშლის ძმარი","ბროწეული, ახალი ქინძი"],
+    steps:["ბადრიჯანი 1სმ ახოვლ ჭრით გაჭერით, ორივე მხარეს მარილი მოაყარეთ — 20 წუთი.","ჩამოარეცხეთ, ქაღალდით გაიმშრალეთ. ზეთზე ორივე მხარე ოქრისფრამდე შეწვეთ.","ნიგოზი, ნიორი, ხახვი, სანელებლები ბლენდერში ან ნიჟარაში გახეხეთ პასტად.","ნარევს ცოტა ძმარი, მარილი, 2-3 სუფ.კ. წყალი შეუმატეთ — გლუვი პასტა.","ბადრიჯანს ნიგვზის პასტა ჩაასვით ან ზემოდან მოუსვეთ.","ბროწეული და ქინძი მოაყარეთ."]
+  },
+  {
+    id:7, name:"პელამუში", cat:"დესერტი", time:"35 წუთი", diff:"მარტივი", author:"ტრადიციული", isUser:false,
+    img:"https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=700&q=80",
+    desc:"ყურძნის წვენის ტკბო ჟელე — ქართული შემოდგომის სიმბოლო, რომელსაც ნიგვზი ჩაუყრია.",
+    ingr:["1 ლ ბუნებრივი ყურძნის წვენი","4 სუფ.კ. სიმინდის ან ხორბლის ფქვილი","2 სუფ.კ. შაქარი (გემოვნებით)","100გ ნიგოზი","ქლიავი ან ბროწეული (სურვილის)"],
+    steps:["წვენის ¼ ჭიქა ცივ ადგილზე გამოიღეთ. ფქვილი ჩაყარეთ — ხარხარამდე ავიქიეთ.","დანარჩენი წვენი ქვაბში ადუღდეს, შაქარი ჩაუმატეთ.","ფქვილის ნარევი ნელ-ნელა ჩაასხეთ, მუდმივად ავიქიეთ.","5-8 წუთი ნელ ცეცხლზე — ჟელე სქელდება.","ფორმებში ან ტასებში ჩაასხეთ. გაცივდეს 2-3 საათი.","ნიგვზით მოაყარეთ. ოთახის ტემპერატურაზე ან გაცივებული მიართვით."]
+  },
+  {
+    id:8, name:"შაქარლამა", cat:"დესერტი", time:"50 წუთი", diff:"მარტივი", author:"ტრადიციული", isUser:false,
+    img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?w=700&q=80",
+    desc:"ქართული კარაქის ფუნთუშები — ზამთრის ნამცხვარი, რომელიც ბავშვობის გემოს გამოიხმობს.",
+    ingr:["250გ კარაქი (ოთახის ტ-რა)","200გ შაქრის ფხვნილი","2 კვერცხი","1 ჩ.კ. ვანილის ექსტრაქტი","3 ჭ. ფქვილი","1 ჩ.კ. გამაფხვიერებელი","შაქრის ფხვნილი გასაბნევად"],
+    steps:["კარაქი და შაქრის ფხვნილი 5 წუთი ჩაქვეზეთ — ჩათბება.","კვერცხები და ვანილი ჩაუმატეთ — კიდევ 3 წუთი.","ფქვილი და გამაფხვიერებელი ნელ-ნელა ჩაახვეწეთ.","ცომი 30 წუთი მაცივარში.","ბურთებად ჩამოაყალიბეთ, ოდნავ გაგადაკლეთ.","180°C — 18-20 წუთი. გაცივდეს, შაქრის ფხვნილი ბევრი მოაყარეთ."]
+  }
+];
+
+let recipes = [...RECIPES];
+let activeFilter = "all";
+
+function renderCards() {
+  const grid = document.getElementById("recipeGrid");
+  const list = activeFilter === "all" ? recipes : recipes.filter(r => r.cat === activeFilter);
+  grid.innerHTML = "";
+  list.forEach((r, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.style.animationDelay = (i * 0.07) + "s";
+    card.innerHTML = `
+      <div class="card-img">
+        <img src="${r.img}" alt="${r.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80'"/>
+        <span class="card-label ${r.isUser ? 'ul' : ''}">${r.isUser ? '👤 საზოგადოება' : '⭐ კლასიკა'}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title">${r.name}</div>
+        <div class="metas">
+          <span class="cm">⏱ ${r.time || '–'}</span>
+          <span class="cm">📊 ${r.diff || '–'}</span>
+          <span class="cm">🏷 ${r.cat}</span>
+        </div>
+        <div class="card-desc">${r.desc}</div>
+      </div>
+      <div class="card-foot">
+        <span class="card-by">ავტორი: <strong>${r.author}</strong></span>
+        <span class="read-more">სრულად →</span>
+      </div>`;
+    card.addEventListener("click", () => openView(r));
+    grid.appendChild(card);
+  });
+  document.getElementById("recipeCount").textContent = recipes.length;
+}
+
+document.querySelectorAll(".ftag").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".ftag").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    activeFilter = btn.dataset.cat;
+    renderCards();
+  });
+});
+
+function openView(r) {
+  document.getElementById("mImg").src = r.img;
+  document.getElementById("mTitle").textContent = r.name;
+  document.getElementById("mMetas").innerHTML = `
+    <span class="cm">⏱ ${r.time||'–'}</span>
+    <span class="cm">📊 ${r.diff||'–'}</span>
+    <span class="cm">🏷 ${r.cat}</span>
+    <span class="cm">👤 ${r.author}</span>`;
+  document.getElementById("mDesc").textContent = r.desc;
+  document.getElementById("mIngr").innerHTML = r.ingr.map(i =>
+    `<div class="ingr-item"><span class="ingr-dot"></span>${i}</div>`).join("");
+  document.getElementById("mSteps").innerHTML = r.steps.map((s, i) =>
+    `<li class="step"><span class="step-num">${i+1}</span><span class="step-text">${s}</span></li>`).join("");
+  document.getElementById("viewOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  document.getElementById("viewModal").scrollTop = 0;
+}
+
+function closeView() {
+  document.getElementById("viewOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function closeViewOuter(e) { if (e.target.id === "viewOverlay") closeView(); }
+
+function openForm() {
+  document.getElementById("formOverlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeForm() {
+  document.getElementById("formOverlay").classList.remove("open");
+  document.body.style.overflow = "";
+}
+function closeFormOuter(e) { if (e.target.id === "formOverlay") closeForm(); }
+
+const fallbackImgs = {
+  "მთავარი":"https://images.unsplash.com/photo-1574484284002-952d92456975?w=700&q=80",
+  "პური":"https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=700&q=80",
+  "სუპი":"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=700&q=80",
+  "სალათი":"https://images.unsplash.com/photo-1529059997568-3d847b1154f0?w=700&q=80",
+  "დესერტი":"https://images.unsplash.com/photo-1541518763669-27fef04b14ea?w=700&q=80"
+};
+
+function submitRecipe() {
+  const name = document.getElementById("fName").value.trim();
+  const cat = document.getElementById("fCat").value;
+  const time = document.getElementById("fTime").value.trim();
+  const diff = document.getElementById("fDiff").value;
+  const author = document.getElementById("fAuthor").value.trim();
+  const desc = document.getElementById("fDesc").value.trim();
+  const ingrRaw = document.getElementById("fIngr").value.trim();
+  const stepsRaw = document.getElementById("fSteps").value.trim();
+  const imgUrl = document.getElementById("fImg").value.trim();
+
+  if (!name || !cat || !author || !desc || !ingrRaw || !stepsRaw) {
+    showToast("⚠️ გთხოვთ, შეავსოთ ყველა სავალდებულო ველი");
+    return;
+  }
+
+  const newR = {
+    id: Date.now(), name, cat, time, diff, author, desc, isUser: true,
+    ingr: ingrRaw.split("\n").map(s => s.trim()).filter(Boolean),
+    steps: stepsRaw.split("\n").map(s => s.trim()).filter(Boolean),
+    img: imgUrl || fallbackImgs[cat] || "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80"
+  };
+  recipes.unshift(newR);
+
+  ["fName","fTime","fAuthor","fDesc","fIngr","fSteps","fImg"].forEach(id => document.getElementById(id).value="");
+  document.getElementById("fCat").value="";
+  document.getElementById("fDiff").value="საშუალო";
+
+  closeForm();
+  activeFilter = "all";
+  document.querySelectorAll(".ftag").forEach(b => b.classList.remove("on"));
+  document.querySelector('.ftag[data-cat="all"]').classList.add("on");
+  renderCards();
+  showToast("✅ " + name + " — წარმატებით დაემატა!");
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  document.getElementById("toastMsg").textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 3400);
+}
+
+renderCards();
+</script>
+</body>
+</html>
